@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, color, motion, useScroll, useSpring } from "framer-motion";
 import {
   Link,
   NavLink,
@@ -165,7 +165,7 @@ function ServiceCard({ item, index }) {
   );
 }
 function Home() {
-  const featured = services.slice(0, 3);
+  const featured = services.slice(0, 4);
   return (
     <main>
       <section className="hero print-hero">
@@ -259,7 +259,7 @@ function Home() {
       <section className="split-story">
         <div className="split-image story-image">
           <img
-            src="https://www.magnific.com/free-photos-vectors/print-advertising"
+            src="https://res.cloudinary.com/dzzl28aef/image/upload/v1797095180/Orange_County_Printing_v1wlyz.jpg"
             alt="Creative design and print production"
           />
         </div>
@@ -392,7 +392,7 @@ function Home() {
       <section className="consultation">
         <div className="consultation-inner">
           <p className="eyebrow">
-            <span /> Have a project in mind?
+            <span style={{ color: "white" }} /> Have a project in mind?
           </p>
           <h2>
             Let’s make
