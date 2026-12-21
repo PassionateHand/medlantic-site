@@ -67,7 +67,7 @@ function Header() {
             </NavLink>
           </nav>
           <div className="header-actions">
-            <a className="red-pill desktop-pill" href="/contact">
+            <a className="red-pill desktop-pill" href="#contact">
               Get a quote <ArrowRight size={15} />
             </a>
             <button
