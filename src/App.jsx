@@ -140,13 +140,13 @@ function Footer() {
         <span>Print · Design · Brand Experiences</span>
         <span className="socials">
           <a href="#" aria-label="Instagram">
-            ◎
+            <i class="fa-brands fa-instagram"></i>
           </a>
           <a href="#" aria-label="Facebook">
-            f
+           <i class="fa-brands fa-facebook-f"></i>
           </a>
           <a href="#" aria-label="LinkedIn">
-            in
+            <i class="fa-brands fa-linkedin-in"></i>
           </a>
         </span>
       </div>
