@@ -1,4 +1,3 @@
-
 {
   "name": "medlantic-communications",
   "private": true,
@@ -10,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@formspree/react": "^3.0.0",
     "@vitejs/plugin-react": "latest",
     "framer-motion": "latest",
     "lucide-react": "latest",
@@ -18,5 +18,7 @@
     "react-router-dom": "latest",
     "vite": "latest"
   },
-  "devDependencies": {}
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
 }

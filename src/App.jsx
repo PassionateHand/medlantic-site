@@ -4,6 +4,7 @@ import CeoPage from "./components/CeoPage";
 import PeoplePage from "./components/PeoplePage";
 // import React from "react";
 import { MessageCircle } from "lucide-react";
+import { useForm, ValidationError } from '@formspree/react';
 
 import {
   Link,
@@ -591,8 +592,44 @@ function About() {
     </main>
   );
 }
+
+
+
 function Contact() {
-  const [sent, setSent] = useState(false);
+  const [state, handleSubmit] = useForm('xwlbrrjn');
+  const customerName = document.getElementById('name')?.value;
+  if (state.succeeded) {
+    return (
+      <main className="contact-page section-pad">
+        <div className="form-success">
+          <div>
+            <Link className="med-logo" to="/">
+      <img
+        src="https://res.cloudinary.com/dzzl28aef/image/upload/v1796997159/MEDLANTIC_svfkjq.png"
+        alt="Medlantic Communications Ltd"
+      />
+    </Link>
+          </div>
+          <h2>Thank you!</h2>
+
+          <h3>{customerName}</h3>
+          <p>
+            Your enquiry has been sent successfully.
+            We will contact you shortly.
+          </p>
+           <a
+                className="dark-button whatsApp"
+                href="https://wa.me/2348173160320"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Us
+              </a>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="contact-page section-pad">
       <div className="contact-grid">
@@ -600,78 +637,146 @@ function Contact() {
           <p className="eyebrow">
             <span /> Start a conversation
           </p>
+
           <h1>
             Let’s talk
             <br />
             <em>print.</em>
           </h1>
+
           <p className="contact-intro">
             Tell us what you have in mind. Share the quantity, size, material,
             finishing and timeline if you know them. We’ll help you take it from
             there.
           </p>
+
           <div className="contact-details">
             <a href="/contact">
-              <span>Email</span>Contact form
+              <span>Email</span>
+              Contact form
             </a>
+
             <div>
               <span>Location</span>
               {brand.address}
             </div>
+
             <div>
-              <span>Services</span>Printing · Design · Branding
+              <span>Services</span>
+              Printing · Design · Branding
+            </div>
+
+            <div>
+              <a
+                className="dark-button whatsApp"
+                href="https://wa.me/2348173160320"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Us
+              </a>
             </div>
           </div>
         </div>
+
         <form
           className="contact-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSent(true);
-          }}
+          onSubmit={handleSubmit}
         >
           <p className="eyebrow">
             <span /> Project enquiry
           </p>
+
           <label>
             Your name
-            <input required placeholder="Full name" />
+            <input
+              type="text"
+              name="name"
+              required
+              placeholder="Your name"
+              id="name"
+            />
           </label>
+
+          <label>
+            WhatsApp number
+            <input
+              type="tel"
+              name="tel"
+              required
+              placeholder="WhatsApp number"
+            />
+          </label>
+
+          <ValidationError
+            prefix="WhatsApp number"
+            field="tel"
+            errors={state.errors}
+          />
+
           <label>
             Email address
-            <input required type="email" placeholder="you@company.com" />
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="you@company.com"
+            />
           </label>
+
+          <ValidationError
+            prefix="Email"
+            field="email"
+            errors={state.errors}
+          />
+
           <label>
             What do you need?
-            <select>
-              <option>Choose a service</option>
+            <select name="service" required defaultValue="">
+              <option value="" disabled>
+                Choose a service
+              </option>
+
               {services.map((s) => (
-                <option key={s.id}>{s.name}</option>
+                <option key={s.id} value={s.name}>
+                  {s.name}
+                </option>
               ))}
             </select>
           </label>
+
           <label>
             Project details
             <textarea
+              name="message"
               rows="5"
               required
               placeholder="Tell us about your project, quantity and timeline..."
             />
           </label>
-          <button className="dark-button" type="submit">
-            Send enquiry <ArrowRight size={16} />
+
+          <ValidationError
+            prefix="Message"
+            field="message"
+            errors={state.errors}
+          />
+
+          <button
+            className="dark-button"
+            type="submit"
+            disabled={state.submitting}
+          >
+            {state.submitting ? 'Sending...' : 'Send enquiry'}
+            <ArrowRight size={16} />
           </button>
-          {sent && (
-            <small className="form-success">
-              <Check size={15} /> Enquiry captured in this demo. Connect a
-              backend or email service to receive submissions.
-            </small>
-          )}
         </form>
       </div>
     </main>
   );
 }
+
+
+
 function Admin() {
   const [logged, setLogged] = useState(false);
   const [tab, setTab] = useState("projects");
