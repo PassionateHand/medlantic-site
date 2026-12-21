@@ -1589,7 +1589,7 @@ h2 em {
     gap: 16px;
   }
   .desktop-pill {
-    display: inline-flex;
+    display: none;
   }
   .hero {
     grid-template-columns: 1fr 1fr;
@@ -2395,4 +2395,23 @@ h2 em {
 .whatsApp:hover{
   background: #ed1018;
   color: #fff;
+}
+
+
+@media (max-width: 760px) {
+  .desktop-pill {
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .main-nav {
+    z-index: 50;
+  }
+
+  .menu-button {
+    position: relative;
+    z-index: 60;
+  }
 }
