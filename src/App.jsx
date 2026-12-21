@@ -1,5 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, color, motion, useScroll, useSpring } from "framer-motion";
+import CeoPage from "./components/CeoPage";
+import PeoplePage from "./components/PeoplePage";
+// import React from "react";
+import { MessageCircle } from "lucide-react";
+
 import {
   Link,
   NavLink,
@@ -54,6 +59,8 @@ function Header() {
             <NavLink to="/projects">Our Work</NavLink>
             <NavLink to="/about">About</NavLink>
             <NavLink to="/contact">Contact</NavLink>
+            <NavLink to="/ceo">CEO Message</NavLink>
+            <NavLink to="/team">Our Team</NavLink>
             <NavLink className="nav-admin" to="/admin">
               <CircleUserRound size={15} /> Admin
             </NavLink>
@@ -73,6 +80,8 @@ function Header() {
         </div>
       </header>
       <Progress />
+      
+      
     </>
   );
 }
@@ -178,9 +187,9 @@ function Home() {
           </Reveal>
           <Reveal delay={0.08}>
             <h1>
-              Ideas into
+              Think Printing 
               <br />
-              <em>impressions.</em>
+              <em>Think Medlantic</em>
             </h1>
           </Reveal>
           <Reveal delay={0.16}>
@@ -249,6 +258,7 @@ function Home() {
           <Link className="text-link" to="/services">
             All services <ArrowRight size={16} />
           </Link>
+          
         </div>
         <div className="product-grid home-grid">
           {featured.map((s, i) => (
@@ -966,6 +976,30 @@ function NotFound() {
     </main>
   );
 }
+
+function WhatsAppButton() {
+  const phoneNumber = "+234 817 316 0320".replace(/\D/g, "");
+  
+  const message = "Hello MEDLANTIC Communications, I would like to make an enquiry.";
+
+  const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+  return (
+    <a
+      href={whatsappURL}
+      className="whatsapp-toast"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with MEDLANTIC on WhatsApp"
+      title="Chat with us on WhatsApp"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  );
+}
+
+
+
 export default function App() {
   return (
     <>
@@ -978,7 +1012,10 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/ceo" element={<CeoPage />} />
+        <Route path="/team" element={<PeoplePage />} />
       </Routes>
+      <WhatsAppButton />
       <Footer />
     </>
   );

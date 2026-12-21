@@ -19,3 +19,7 @@ export const projects = [
  {id:3,name:'Event Backdrop & Displays',category:'Large Format',description:'High-impact event graphics and display materials for a polished brand experience.',image:'https://res.cloudinary.com/dzzl28aef/image/upload/v1797097352/60th_Birthday_Red_Carpet_backdrop_uxw4eh.jpg'},
  {id:4,name:'Editorial Publication',category:'Books & Publications',description:'A clean, carefully finished publication with considered typography and production quality.',image:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85'}
 ];
+
+
+
+

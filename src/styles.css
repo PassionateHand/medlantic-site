@@ -2044,7 +2044,7 @@ h2 em {
 
 }
 .site-header{
-  background: #0505059d;
+  background: #050505;
   backdrop-filter: blur(50px);
 }
 .footer .med-logo {
@@ -2318,4 +2318,26 @@ h2 em {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+
+.whatsapp-toast{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #25d366, #179244);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 12px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  font-size: 30px;
+  box-shadow: var(--shadow);
+  z-index: 100;
+  border: 3px solid #ffffff;
 }
