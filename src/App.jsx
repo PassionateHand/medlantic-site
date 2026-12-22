@@ -67,9 +67,9 @@ function Header() {
             </NavLink>
           </nav>
           <div className="header-actions">
-            <a className="red-pill desktop-pill" href="/contact">
-              Get a quote <ArrowRight size={15} />
-            </a>
+
+            <NavLink className="red-pill desktop-pill"  to="/contact"> Get a quote <ArrowRight size={15} /></NavLink>
+           
             <button
               className="menu-button"
               onClick={() => setOpen(!open)}
