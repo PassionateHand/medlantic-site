@@ -118,7 +118,10 @@ img {
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-align: center;
 }
+
+
 .main-nav a {
   opacity: 0.72;
   transition: 0.25s;
@@ -1588,9 +1591,7 @@ h2 em {
   .main-nav {
     gap: 16px;
   }
-  .desktop-pill {
-    display: none;
-  }
+  
   .hero {
     grid-template-columns: 1fr 1fr;
   }
@@ -1656,11 +1657,14 @@ h2 em {
     padding: 85px 7vw 30px;
     display: none;
     flex-direction: column;
-    align-items: flex-start;
+    justify-content: center;
     gap: 20px;
+    text-align: center;
   }
   .main-nav.open {
     display: flex;
+   
+
   }
   .menu-button {
     display: grid;
@@ -2041,6 +2045,7 @@ h2 em {
   width: 190px;
   height: 54px;
   overflow: hidden;
+  z-index: 10;
 }
 .med-logo img {
   width: 100%;
@@ -2397,21 +2402,3 @@ h2 em {
   color: #fff;
 }
 
-
-@media (max-width: 760px) {
-  .desktop-pill {
-    display: inline-flex;
-    width: 100%;
-    justify-content: center;
-    margin-top: 10px;
-  }
-
-  .main-nav {
-    z-index: 50;
-  }
-
-  .menu-button {
-    position: relative;
-    z-index: 60;
-  }
-}
