@@ -68,7 +68,7 @@ function Header() {
           </nav>
           <div className="header-actions">
 
-            <NavLink className="red-pill desktop-pill"  to="/contact"> Get a quote <ArrowRight size={15} /></NavLink>
+            <NavLink className="red-pill desktop-pill"  to="/contact/#contact-form"> Get a quote <ArrowRight size={15} /></NavLink>
            
             <button
               className="menu-button"
@@ -99,6 +99,8 @@ function Reveal({ children, className = "", delay = 0 }) {
     </motion.div>
   );
 }
+
+
 function Footer() {
   return (
     <footer className="footer">
@@ -681,7 +683,7 @@ function Contact() {
 
         <form
           className="contact-form"
-          onSubmit={handleSubmit}
+          onSubmit={handleSubmit} id="contact-form"
         >
           <p className="eyebrow">
             <span /> Project enquiry
